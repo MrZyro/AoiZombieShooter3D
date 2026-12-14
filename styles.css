@@ -1,0 +1,86 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: #0b0f14; color: #e8f0e8;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hidden { display: none !important; }
+
+#vignette { position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
+#damage { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .12s;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(200,0,0,.55) 100%); }
+
+#crosshair { position: fixed; left: 50%; top: 50%; width: 34px; height: 34px;
+  transform: translate(-50%, -50%); pointer-events: none; }
+#crosshair span { position: absolute; background: #b6ff5e; box-shadow: 0 0 4px #000; }
+#crosshair span:nth-child(1) { left: 50%; top: 0; width: 2px; height: 10px; transform: translateX(-50%); }
+#crosshair span:nth-child(2) { left: 50%; bottom: 0; width: 2px; height: 10px; transform: translateX(-50%); }
+#crosshair span:nth-child(3) { top: 50%; left: 0; height: 2px; width: 10px; transform: translateY(-50%); }
+#crosshair span:nth-child(4) { top: 50%; right: 0; height: 2px; width: 10px; transform: translateY(-50%); }
+#crosshair i { position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; border-radius: 50%;
+  background: #b6ff5e; transform: translate(-50%, -50%); }
+#hitmarker { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  color: #ffdf5e; font-size: 26px; font-weight: 800; pointer-events: none; text-shadow: 0 0 6px #000; }
+
+#banner { position: fixed; left: 50%; top: 26%; transform: translate(-50%, -50%);
+  font-size: clamp(30px, 8vw, 58px); font-weight: 900; letter-spacing: 3px; text-align: center;
+  color: #b6ff5e; text-shadow: 0 0 24px rgba(120,255,60,.6), 0 3px 0 #000; pointer-events: none; }
+
+#hud { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between;
+  align-items: flex-start; padding: 14px 16px; pointer-events: none; text-shadow: 0 2px 4px #000; }
+.hud-label { font-size: 11px; letter-spacing: 2px; color: #9fb89f; margin-bottom: 4px; }
+.hud-label b { color: #fff; font-size: 15px; }
+.bar { width: min(34vw, 190px); height: 12px; border: 1px solid rgba(255,255,255,.4);
+  border-radius: 6px; overflow: hidden; background: rgba(0,0,0,.5); margin-bottom: 8px; }
+#health-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #57d93d, #b6ff5e); transition: width .2s; }
+.hud-center { text-align: center; }
+#wave { font-size: clamp(18px, 5vw, 26px); font-weight: 900; letter-spacing: 2px; }
+#zombies-left { font-size: 13px; color: #cfe3cf; }
+.hud-right { text-align: right; }
+#score { font-size: clamp(22px, 6vw, 32px); font-weight: 900; line-height: 1; }
+#combo { color: #ffdf5e; font-weight: 800; font-size: 14px; min-height: 18px; }
+
+#pause-btn { position: fixed; top: 84px; right: 14px; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.45); color: #fff; font-size: 15px; cursor: pointer; }
+
+#touch-ui { position: fixed; inset: auto 0 0 0; display: flex; justify-content: space-between;
+  align-items: flex-end; padding: 0 18px 26px; pointer-events: none; }
+#joystick { width: 116px; height: 116px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.06); position: relative; pointer-events: auto; touch-action: none; }
+#stick { width: 50px; height: 50px; border-radius: 50%; background: rgba(182,255,94,.75);
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.touch-buttons { display: flex; align-items: flex-end; gap: 14px; pointer-events: auto; }
+#reload-btn { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35);
+  background: rgba(0,0,0,.45); color: #fff; font-size: 24px; }
+#fire-btn { width: 92px; height: 92px; border-radius: 50%; border: 3px solid #ffdf5e;
+  background: rgba(200,30,30,.75); color: #fff; font-weight: 900; letter-spacing: 1px; font-size: 16px; }
+#fire-btn:active { background: rgba(255,60,60,.95); }
+
+main { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; padding: 24px; gap: 14px;
+  background: radial-gradient(ellipse at 50% 35%, rgba(30,60,30,.55), rgba(5,8,10,.88) 75%); }
+.kicker { letter-spacing: 6px; font-size: 12px; color: #b6ff5e; font-weight: 700; }
+h1 { font-size: clamp(44px, 13vw, 96px); line-height: .95; font-weight: 900; letter-spacing: 2px;
+  text-shadow: 0 4px 0 #000, 0 0 34px rgba(120,255,60,.35); }
+h1 span { color: #b6ff5e; }
+h2 { font-size: clamp(30px, 8vw, 48px); font-weight: 900; }
+.tagline { font-size: clamp(15px, 4vw, 19px); color: #cfe3cf; }
+.challenge { background: rgba(255,223,94,.14); border: 1px solid #ffdf5e; color: #ffdf5e;
+  padding: 10px 16px; border-radius: 10px; font-weight: 700; max-width: 92vw; }
+button#start-btn, button#restart-btn, button#resume-btn {
+  font-size: clamp(17px, 5vw, 21px); font-weight: 900; letter-spacing: 1px; cursor: pointer;
+  color: #0b1405; background: linear-gradient(180deg, #c9ff7a, #7ee83d); border: none;
+  padding: 16px 34px; border-radius: 14px; box-shadow: 0 6px 0 #3d7a1c, 0 12px 28px rgba(0,0,0,.5); }
+button#start-btn:active, button#restart-btn:active, button#resume-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #3d7a1c; }
+button.secondary { font-size: 16px; font-weight: 800; cursor: pointer; color: #e8f0e8;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.4);
+  padding: 13px 26px; border-radius: 12px; }
+.controls p { color: #9fb89f; font-size: 13.5px; line-height: 1.7; }
+.controls b { color: #e8f0e8; }
+.best { color: #ffdf5e; font-weight: 700; min-height: 20px; }
+.credit { color: #7d927d; font-size: 12.5px; }
+.credit a { color: #b6ff5e; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.stats div { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 14px; padding: 14px 18px; min-width: 92px; }
+.stats span { display: block; font-size: 30px; font-weight: 900; color: #b6ff5e; }
+.stats label { font-size: 11px; letter-spacing: 2px; color: #9fb89f; text-transform: uppercase; }

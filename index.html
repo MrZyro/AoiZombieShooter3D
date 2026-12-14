@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Aoi Zombie Shooter 3D — Survive the Night</title>
+  <meta name="description" content="A free 3D zombie shooter that runs in your browser. No download. Survive the waves, score headshots and challenge your friends." />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="vignette"></div>
+  <div id="damage"></div>
+
+  <div id="crosshair" class="hidden"><span></span><span></span><span></span><span></span><i></i></div>
+  <div id="hitmarker" class="hidden">✕</div>
+  <div id="banner" class="hidden"></div>
+
+  <header id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hud-label">HEALTH</div>
+      <div class="bar"><div id="health-fill"></div></div>
+      <div class="hud-label">AMMO <b id="ammo">12 / ∞</b></div>
+    </div>
+    <div class="hud-center">
+      <div id="wave">WAVE 1</div>
+      <div id="zombies-left">Zombies left: 0</div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-label">SCORE</div>
+      <div id="score">0</div>
+      <div id="combo"></div>
+    </div>
+  </header>
+
+  <button id="pause-btn" class="hidden" aria-label="Pause">❚❚</button>
+
+  <div id="touch-ui" class="hidden">
+    <div id="joystick"><div id="stick"></div></div>
+    <div class="touch-buttons">
+      <button id="reload-btn" aria-label="Reload">↻</button>
+      <button id="fire-btn" aria-label="Fire">FIRE</button>
+    </div>
+  </div>
+
+  <main id="menu">
+    <p class="kicker">AOI PRESENTS</p>
+    <h1>ZOMBIE<br /><span>SHOOTER 3D</span></h1>
+    <p class="tagline">Survive the night. Headshots pay double.</p>
+    <p id="challenge-banner" class="challenge hidden"></p>
+    <button id="start-btn">▶ &nbsp;START SURVIVING</button>
+    <div class="controls">
+      <p><b>Desktop:</b> Mouse to aim · Click to shoot · WASD to move · R to reload</p>
+      <p><b>Mobile:</b> Drag to aim · Left stick to move · FIRE button to shoot</p>
+    </div>
+    <p id="best-score" class="best"></p>
+    <p class="credit">Built by <a href="https://github.com/MrZyro" target="_blank" rel="noopener">MrZyro</a> · Free in your browser, no download</p>
+  </main>
+
+  <main id="gameover" class="hidden">
+    <p class="kicker">YOU DIED</p>
+    <h2 id="final-title">The night wins.</h2>
+    <div class="stats">
+      <div><span id="final-score">0</span><label>Score</label></div>
+      <div><span id="final-wave">1</span><label>Wave</label></div>
+      <div><span id="final-kills">0</span><label>Kills</label></div>
+      <div><span id="final-headshots">0</span><label>Headshots</label></div>
+    </div>
+    <p id="challenge-result" class="challenge hidden"></p>
+    <button id="restart-btn">↻ &nbsp;PLAY AGAIN</button>
+    <button id="share-btn" class="secondary">🔗 &nbsp;CHALLENGE A FRIEND</button>
+    <p id="share-note" class="best"></p>
+  </main>
+
+  <main id="paused" class="hidden">
+    <h2>Paused</h2>
+    <button id="resume-btn">▶ &nbsp;RESUME</button>
+    <button id="quit-btn" class="secondary">Quit to menu</button>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
